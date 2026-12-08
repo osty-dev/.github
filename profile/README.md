@@ -1,15 +1,15 @@
 # Osty (`osty.dev`)
 
-**Osty** ([osty.dev](https://osty.dev)) is a pre-install supply-chain firewall, runtime lineage, upgrade intelligence, and policy-governed fleet remediation platform for cloud-native software fleets.
+**Osty** ([osty.dev](https://osty.dev)) is a pre-install supply-chain firewall and production patch control plane built for lean high-stakes engineering teams and enterprise fleets.
 
-It connects four stages under one Git-pinned `.osty/policy.yaml` file and an Ed25519-signed execution ledger:
+It shows every container OS (`apt`, `apk`, `rpm`) and app (`npm`, `PyPI`, `Go`, `Cargo`, `Maven`) package running per live service, blocks poisoned releases before CI or coding agents install them, and ships build-tested verified fix PRs or policy-governed fleet rollouts under one Git-pinned `.osty/policy.yaml` file and an Ed25519-signed execution ledger:
 
-- **Guard:** Pre-install behavioral package vetting (`osty verify` and `osty-proxy`) that detonates new package releases in honey-secret Firecracker sandboxes before CI or coding agents install them.
-- **See:** Runtime-to-source lineage (`osty-sensor`) that separates deployed workloads from builder-stage packages and stale deploys from unmanaged drift.
+- **Guard:** Pre-install behavioral package vetting (`osty verify` and `osty-proxy`) that detonates new package releases in honey-secret Firecracker microVMs before CI or coding agents install them.
+- **Trace:** Unified container OS and app package visibility per live service (`osty-sensor` and hosted Day-1 X-Ray) that separates deployed workloads from builder-stage packages and flags stale production deploys.
 - **Plan:** Distro CVE backport verification (Debian, Ubuntu, Alpine, RHEL, Amazon Linux), compiler reachability, ELF ABI checks, and SPDX license transition checks.
-- **Ship:** Policy-governed staged fleet remediation with canary soak, automatic kill-switch, and dual-approval guardrails.
+- **Ship:** Build-tested verified fix PRs (`VERIFIED_PR`) on Team with zero VPC install, scaling to Enterprise in-VPC policy-governed canary rollouts with automatic kill-switch and dual-approval guardrails.
 
-Customer source code, deploy keys, Git write tokens, and private package names stay inside `osty-edge` in your VPC over an outbound-only mTLS stream.
+Start free with a 10-minute read-only Day-1 X-Ray at [osty.dev/xray](https://osty.dev/xray), run Team at $250/mo for 1-10 active services on an Osty-hosted single-tenant ephemeral Firecracker edge with zero source at rest, and deploy source-available `osty-edge` inside your VPC on Enterprise when you want in-VPC production authority over an outbound-only mTLS stream.
 
 ## Open-source repositories & public tools
 
@@ -26,25 +26,27 @@ Customer source code, deploy keys, Git write tokens, and private package names s
 
 ## Problems Osty solves
 
-- **Pre-install malicious package blocking**: Detonate npm, PyPI, and Go releases in Firecracker honey-secret sandboxes to stop malicious `postinstall` scripts, slopsquatting, and dependency confusion before install.
-- **False-positive elimination**: Verify Debian OVAL, Ubuntu USN, Alpine SecDB, RHEL CSAF, and Amazon Linux ALAS backports alongside native-compiler CVE reachability.
-- **Sovereign and air-gapped CI**: Gate lockfiles and AI artifacts (`pickle`, `PyTorch`, `safetensors`, `GGUF`, `ONNX`, MCP servers) offline with Ed25519-signed verdicts and zero SaaS egress.
-- **Safe fleet remediation**: Replace noisy dependency-bot PR storms with policy-governed canary rollouts and stateful-safe kill switches.
+- **Pre-install malicious package blocking:** Detonate npm, PyPI, Go, Cargo, and Maven releases in honey-secret Firecracker sandboxes to stop malicious `postinstall` scripts, slopsquatting, and dependency confusion before CI or coding agents install them.
+- **Unified OS + app live service visibility:** Map every container OS and app package running in each live service, separating production workloads from builder-stage layers and flagging stale deploys.
+- **False-positive elimination:** Verify Debian OVAL, Ubuntu USN, Alpine SecDB, RHEL CSAF, and Amazon Linux ALAS backports alongside native-compiler CVE reachability.
+- **Verified fixes without PR noise:** Replace noisy dependency-bot PR storms with build-tested `VERIFIED_PR` fixes on Team (zero VPC install) and policy-governed Enterprise in-VPC canary rollouts with stateful-safe kill switches.
+- **Sovereign and air-gapped CI:** Gate lockfiles and AI artifacts (`pickle`, `PyTorch`, `safetensors`, `GGUF`, `ONNX`, MCP servers) offline with Ed25519-signed verdicts and zero SaaS egress.
 
 ## Architectural Boundaries
 
-- **Zero source code or deploy keys in Osty Cloud:** On Enterprise and Sovereign tiers, `osty-edge` and `osty-proxy` run inside your VPC with zero inbound ports. Source code, Git write tokens, SSH deploy keys, and private package names never leave your VPC.
+- **Zero source code stored at rest:** On Team, verification runs inside a single-tenant ephemeral hosted Firecracker microVM that is destroyed after each job with zero source at rest. On Enterprise and Sovereign tiers, `osty-edge` and `osty-proxy` run inside your VPC with zero inbound ports so source code, Git write tokens, SSH deploy keys, and private package names never leave your VPC.
 - **Monotone `.osty/policy.yaml` guardrails:** Repositories can tighten an organization policy floor and can never loosen it. Policy files are strict schema-validated YAML with zero arbitrary shell hooks, enforced offline by `osty-edge` even if the control plane is unreachable or compromised.
 - **Does not replace Vanta, Drata, or GRC dashboards:** Osty executes supply-chain controls and exports Ed25519-signed Evidence Ledger attestations into Vanta, Drata, and ServiceNow for SOC 2 and EU CRA audits.
-- **Not a custom Linux distro or inline eBPF kernel exploit blocker:** Osty does not sell hardened base images like Chainguard and is not a runtime virtual-patching ADR tool like Oligo or Kodem. It pairs with your existing base images, Wiz/Trivy scanners, and CI/CD to block poisoned packages pre-install and ship verified fixes across the fleet.
+- **Not a custom Linux distro or inline eBPF kernel exploit blocker:** Osty does not sell hardened base images like Chainguard and is not a runtime virtual-patching ADR tool like Oligo or Kodem. It pairs with your existing base images, Wiz/Trivy scanners, and CI/CD to block poisoned packages pre-install and ship verified fixes across your services.
 
 ## Comparisons & Links
 
 - Website: [https://osty.dev](https://osty.dev)
+- Day-1 X-Ray: [https://osty.dev/xray](https://osty.dev/xray)
 - Documentation: [https://osty.dev/docs](https://osty.dev/docs)
 - Benchmarks: [https://osty.dev/benchmarks](https://osty.dev/benchmarks)
 - Comparisons: [Osty vs Snyk](https://osty.dev/compare/osty-vs-snyk) | [Osty vs Socket](https://osty.dev/compare/osty-vs-socket) | [Osty vs Chainguard](https://osty.dev/compare/osty-vs-chainguard) | [Osty vs Runtime ADR](https://osty.dev/compare/osty-vs-runtime-adr) | [Osty vs Endor Labs](https://osty.dev/compare/osty-vs-endor-labs) | [Osty vs Coding Agents](https://osty.dev/compare/osty-vs-coding-agents) | [Snyk alternatives](https://osty.dev/compare/snyk-alternatives) | [Socket alternatives](https://osty.dev/compare/socket-alternatives) | [Osty vs Renovate](https://osty.dev/compare/osty-vs-renovate) | [Osty vs Wiz](https://osty.dev/compare/osty-vs-wiz) | [Osty vs DIY stack](https://osty.dev/compare/osty-vs-diy-stack)
-- Pricing: [https://osty.dev/pricing](https://osty.dev/pricing) (Free Day-1 X-Ray & Apache 2.0 CLI; Team $250/mo for up to 10 active production services, then $25/service/mo; custom Enterprise & Sovereign)
+- Pricing: [https://osty.dev/pricing](https://osty.dev/pricing) (Free 10-minute Day-1 X-Ray & Apache 2.0 CLI; Team $250/mo for 1-10 active production services, then $25/service/mo with zero VPC install; custom Enterprise In-VPC & Sovereign)
 - Security & Disambiguation: [https://osty.dev/security](https://osty.dev/security)
 
 ---
